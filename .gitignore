@@ -10,3 +10,5 @@ wheels/
 .venv
 
 .env
+ty.toml 
+@TERMUX_HOME@
