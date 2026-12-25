@@ -1,4 +1,3 @@
-from multiprocessing import allow_connection_pickling
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import ConfigDict
@@ -11,8 +10,7 @@ load_dotenv()
 API_KEY = os.getenv("API_KEY")
 
 origins = [
-    "http://localhost",
-    "http://localhost:8080",
+    "http://127.0.0.1:8080"
 ]
 
 app = FastAPI(title="Talon Trace Online Route Navigation Proxy Server")
@@ -36,7 +34,7 @@ def health() -> dict[str, str]:
 
 @app.get("/get_route", response_model=ORSFeatureCollection)
 def get_route(start_coordinates: str, end_coordinates: str, profile:str) -> ORSFeatureCollection:
-  response = httpx.get(f"https://api.heigit.org/openrouteservice/v2/directions/driving-car?api_key={API_KEY}&start={start_coordinates}&end={end_coordinates}")
+  response = httpx.get(f"https://api.heigit.org/openrouteservice/v2/directions/{profile}?api_key={API_KEY}&start={start_coordinates}&end={end_coordinates}")
   return response.json()
 
 
@@ -46,6 +44,3 @@ if __name__ == "__main__":
     uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
 
 
-
-
-# https://api.heigit.org/openrouteservice/v2/directions/driving-car?api_key=eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6IjE5ZjhkZTQ4OTQxYTRkZGNiNmFlZTBmZjJmMWJjOTUzIiwiaCI6Im11cm11cjY0In0=&start=8.681495,49.41461&end=8.687872,49.420318
